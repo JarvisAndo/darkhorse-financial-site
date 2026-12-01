@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Email Signature | Dark Horse Financial</title>
+<style>
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#F4F2EE;color:#1A1A1A;padding:32px 16px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:22px;margin:0 0 6px}
+p.help{color:#55524B;margin:0 0 20px;line-height:1.5}
+.box{background:#fff;border:1px solid #DDD8CE;border-radius:8px;padding:28px}
+button{margin-top:18px;font:bold 15px Arial,sans-serif;background:#C9A24B;color:#0E1014;border:0;border-radius:6px;padding:14px 22px;min-height:48px;cursor:pointer}
+button:hover{background:#D9B566}
+#status{margin-left:12px;color:#2E6B2E;font-size:14px}
+ol{line-height:1.7;color:#333}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Dark Horse Financial email signature</h1>
+  <p class="help">Click <b>Copy signature</b>, then paste it into Outlook's signature editor. Steps are below.</p>
+
+  <div class="box">
+    <div id="sig">
+<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.45;color:#1A1A1A;border-collapse:collapse;">
+  <tr>
+    <td valign="top" style="padding:0 16px 0 0;border-right:2px solid #C9A24B;">
+      <a href="https://dhflending.com" style="text-decoration:none;"><img src="https://dhflending.com/assets/sig-logo.png" width="80" height="87" alt="Dark Horse Financial" style="display:block;border:0;width:80px;height:87px;"></a>
+    </td>
+    <td valign="top" style="padding:0 0 0 16px;">
+      <div style="font-size:16px;font-weight:bold;color:#0E1014;">Jarvis Anderson</div>
+      <div style="color:#55524B;">Managing Member</div>
+      <div style="font-weight:bold;color:#8A6A1F;letter-spacing:1px;margin-bottom:6px;">DARK HORSE FINANCIAL LLC</div>
+      <div><span style="color:#8A6A1F;font-weight:bold;">P</span>&nbsp; <a href="tel:+16029629222" style="color:#1A1A1A;text-decoration:none;">602-962-9222</a> &nbsp;&nbsp;<span style="color:#8A6A1F;font-weight:bold;">F</span>&nbsp; 602-492-1714</div>
+      <div><span style="color:#8A6A1F;font-weight:bold;">E</span>&nbsp; <a href="mailto:jarvis@dhflending.com" style="color:#1A1A1A;text-decoration:none;">jarvis@dhflending.com</a></div>
+      <div><span style="color:#8A6A1F;font-weight:bold;">W</span>&nbsp; <a href="https://dhflending.com" style="color:#1A1A1A;text-decoration:none;">dhflending.com</a> &nbsp;|&nbsp; <a href="https://dhflending.com/card/" style="color:#8A6A1F;text-decoration:none;font-weight:bold;">Digital card</a></div>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding:12px 0 0 0;font-size:11px;color:#6B675F;">
+      Private Money Lending | Business-Purpose Real Estate Loans | Arizona
+    </td>
+  </tr>
+</table>
+    </div>
+    <button type="button" id="copy">Copy signature</button><span id="status" role="status"></span>
+  </div>
+
+  <h2 style="font-size:17px;margin:28px 0 8px">Add it to Outlook</h2>
+  <ol>
+    <li>Click <b>Copy signature</b> above.</li>
+    <li><b>New Outlook / Outlook on the web:</b> Settings (gear) &gt; Accounts &gt; Signatures. <b>Classic Outlook:</b> File &gt; Options &gt; Mail &gt; Signatures.</li>
+    <li>Click <b>New signature</b>, name it <b>Dark Horse Financial</b>, click in the box and paste (Ctrl+V).</li>
+    <li>Set it as the default for <b>jarvis@dhflending.com</b> for new messages and replies, then <b>Save</b>.</li>
+  </ol>
+</div>
+<script>
+{
+  const btn=document.getElementById('copy'), st=document.getElementById('status'), sig=document.getElementById('sig');
+  btn.addEventListener('click', async ()=>{
+    try{
+      const html=sig.innerHTML;
+      await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([sig.innerText],{type:'text/plain'})})]);
+      st.textContent='Copied. Paste it into Outlook.';
+    }catch(e){
+      const r=document.createRange(); r.selectNodeContents(sig);
+      const s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      st.textContent='Selected. Press Ctrl+C to copy.';
+    }
+  });
+}
+</script>
+</body>
+</html>

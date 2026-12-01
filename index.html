@@ -261,11 +261,12 @@ footer .legal{border-top:1px solid #2A2D33;margin-top:28px;padding-top:22px;line
         <p>Share the basics and we will follow up, usually within one business day.</p>
         <ul class="contact-lines">
           <li>Phone: <a href="tel:+16029629222">602-962-9222</a></li>
-          <li>Email: <a href="mailto:[EMAIL]">[EMAIL, set once the domain is live]</a></li>
+          <li>Email: <a href="mailto:jarvis@dhflending.com">jarvis@dhflending.com</a></li>
           <li>Based in Phoenix, Arizona</li>
+          <li><a href="/card/">Save my digital business card</a></li>
         </ul>
       </div>
-      <form action="mailto:[EMAIL]" method="post" enctype="text/plain">
+      <form id="deal-form">
         <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
         <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
         <div class="full"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
@@ -275,7 +276,7 @@ footer .legal{border-top:1px solid #2A2D33;margin-top:28px;padding-top:22px;line
         <div class="full"><label for="f-addr">Property address</label><input id="f-addr" name="property"></div>
         <div class="full"><label for="f-msg">Deal details</label><textarea id="f-msg" name="details" placeholder="Purchase price, rehab budget, timeline, exit plan"></textarea></div>
         <div class="full"><button class="btn btn-gold" type="submit">Submit Deal</button></div>
-        <p class="form-note full">Business-purpose loans only. Please do not send Social Security numbers or bank account details through this form.</p>
+        <p class="form-note full">Submitting opens your email app with these details addressed to jarvis@dhflending.com. Business-purpose loans only. Please do not send Social Security numbers or bank account details through this form.</p>
       </form>
     </div>
   </section>
@@ -299,12 +300,13 @@ footer .legal{border-top:1px solid #2A2D33;margin-top:28px;padding-top:22px;line
 
 <script>
 {
-  const f=document.querySelector('form');
+  const f=document.getElementById('deal-form');
   f.addEventListener('submit',e=>{
     e.preventDefault();
-    let n=f.querySelector('.form-status');
-    if(!n){n=document.createElement('p');n.className='form-note full form-status';n.setAttribute('role','status');f.appendChild(n);}
-    n.textContent='Preview only: the form gets connected to your inbox when the site goes live. Nothing was sent.';
+    const v=n=>(f.elements[n].value||'').trim();
+    const body=['Name: '+v('name'),'Phone: '+v('phone'),'Email: '+v('email'),'Loan type: '+v('loan_type'),'Amount needed: '+v('amount'),'Property: '+v('property'),'','Deal details:',v('details')].join('\n');
+    const subj='Deal submission: '+(v('property')||v('name'));
+    window.location.href='mailto:jarvis@dhflending.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
   });
 }
 </script>
