@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan Programs | Dark Horse Financial</title>
+<meta name="description" content="Dark Horse Financial loan programs for real estate investors: fix and flip, refinance and bridge, new construction, and DSCR rental loans. Starting rates, leverage, guidelines, and a deal calculator.">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0E1014">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ink:#0E1014; --ink-2:#1A1D23; --paper:#F7F4EE; --white:#FFFFFF;
+  --gold:#C9A24B; --gold-deep:#8A6A1F; --muted:#5C5850; --line:#E2DDD2;
+  --good:#2F6B3A; --warn:#8A4B12;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;font-size:17px}
+h1,h2,h3,h4{font-family:Montserrat,sans-serif;line-height:1.15;margin:0}
+a{color:var(--gold-deep)}a:hover{color:var(--ink)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.eyebrow{font-family:Montserrat,sans-serif;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep)}
+.btn{display:inline-block;font-family:Montserrat,sans-serif;font-weight:700;font-size:15px;letter-spacing:.04em;padding:15px 26px;border-radius:6px;text-decoration:none;min-height:48px;text-align:center}
+.btn-gold{background:var(--gold);color:var(--ink)}.btn-gold:hover{background:#D9B566;color:var(--ink)}
+.btn-ghost{border:2px solid rgba(255,255,255,.55);color:#fff}.btn-ghost:hover{border-color:#fff;color:#fff}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:#2A2D33;color:#fff}
+.btn-line{border:2px solid var(--ink);color:var(--ink)}.btn-line:hover{background:var(--ink);color:#fff}
+
+header{position:sticky;top:0;z-index:10;background:var(--ink);border-bottom:1px solid #2A2D33}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:46px;height:auto}
+.brand-name{display:flex;flex-direction:column;line-height:1}
+.brand-name b{font-family:Montserrat,sans-serif;font-weight:800;color:#fff;font-size:19px;letter-spacing:.08em}
+.brand-name span{font-family:Montserrat,sans-serif;font-weight:700;color:var(--gold);font-size:11px;letter-spacing:.42em;margin-top:5px}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap;align-items:center}
+.nav ul a{color:#E8E4DA;text-decoration:none;font-size:15px;font-weight:500}
+.nav ul a:hover,.nav ul a[aria-current]{color:var(--gold)}
+.nav .btn{padding:11px 18px;min-height:44px;font-size:14px}
+
+.hero{background:var(--ink);color:#fff;padding:64px 0 72px}
+.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:800;margin:14px 0 18px;max-width:820px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.lead{font-size:19px;color:#CFCAC0;max-width:680px;margin:0 0 30px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;padding-top:26px;border-top:1px solid #2A2D33}
+.jump a{color:#E8E4DA;text-decoration:none;font-size:14px;font-weight:600;border:1px solid #3A3E45;border-radius:99px;padding:8px 16px}
+.jump a:hover{border-color:var(--gold);color:var(--gold)}
+
+section{padding:80px 0}
+.section-head{max-width:720px;margin-bottom:40px}
+.section-head h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:10px 0 14px}
+.section-head p{color:var(--muted);margin:0}
+.alt{background:var(--paper)}
+
+/* program cards */
+.programs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.prog{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:10px;padding:26px 24px;display:flex;flex-direction:column;scroll-margin-top:90px}
+.prog h3{font-size:22px;font-weight:800}
+.prog .sub{color:var(--muted);font-size:15px;margin:6px 0 16px;min-height:48px}
+.rate{font-family:Montserrat,sans-serif;font-weight:800;font-size:34px;line-height:1}
+.rate small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:6px}
+.specs{list-style:none;padding:0;margin:20px 0 22px;flex:1}
+.specs li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.specs li span{color:var(--muted)}
+.specs li b{font-weight:600;text-align:right}
+.prog .btn{width:100%;padding:13px 16px;font-size:14px}
+.prog .btn + .btn{margin-top:10px}
+.note{font-size:14px;color:var(--muted);margin-top:20px}
+.callout{display:flex;gap:14px;align-items:flex-start;background:#FBF6E8;border:1px solid #EADBB0;border-radius:10px;padding:18px 20px;margin-top:26px;font-size:16px}
+.callout b{font-family:Montserrat,sans-serif}
+
+/* guidelines */
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.gbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px}
+.gbox h3{font-size:17px;font-weight:800;margin-bottom:10px}
+.gbox ul{margin:0;padding-left:20px}
+.gbox li{margin:6px 0;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--ink);color:#fff;font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:22px;margin-top:22px}
+.tables .gbox{padding:0;overflow:hidden}
+.tables .gbox h3{padding:20px 22px 12px}
+.tables .gbox td,.tables .gbox th{padding-left:22px}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px;align-items:start}
+.calc form{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.calc form .full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+input,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #CFC9BC;border-radius:6px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:3px solid #E7D29E;border-color:var(--gold-deep)}
+.check{display:flex;gap:10px;align-items:center;font-weight:500;font-size:15px;margin:0}
+.check input{width:20px;height:20px}
+.result{background:var(--ink);color:#fff;border-radius:10px;padding:26px}
+.result h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.big{font-family:Montserrat,sans-serif;font-weight:800;font-size:40px;line-height:1.05}
+.big-sub{color:#AFA99D;font-size:14px;margin:6px 0 18px}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #2A2D33;font-size:15px}
+.rows span{color:#CFCAC0}
+.rows b{font-weight:600}
+.flags{margin:16px 0 0;padding:0;list-style:none}
+.flags li{font-size:14px;padding:8px 12px;border-radius:6px;margin-top:8px;background:#22262D;color:#E8E4DA}
+.flags li.stop{background:#4A1F1F;color:#FFD9D0}
+.result .ctas{margin-top:20px}
+.result .ctas .btn{flex:1 1 160px;padding:13px 14px;font-size:14px}
+
+footer{background:var(--ink);color:#AFA99D;padding:48px 0 36px;font-size:14px}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-start}
+footer a{color:#E8E4DA}
+footer .legal{border-top:1px solid #2A2D33;margin-top:28px;padding-top:22px;line-height:1.7}
+@media (max-width:640px){section{padding:60px 0}.hero{padding:44px 0 56px}.nav ul{gap:14px}.calc form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Dark Horse Financial home">
+      <img src="/assets/emblem-180.png" alt="" width="46" height="50">
+      <span class="brand-name"><b>DARK HORSE</b><span>FINANCIAL</span></span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/programs/" aria-current="page">Programs</a></li>
+        <li><a href="#calculator">Calculator</a></li>
+        <li><a href="#guidelines">Guidelines</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a class="btn btn-gold" href="/#contact">Submit a Deal</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="eyebrow" style="color:var(--gold)">Loan Programs</div>
+      <h1 id="hero-title">One lender, <em>every stage of the deal.</em></h1>
+      <p class="lead">Buy it, fix it, build it, refinance it, or hold it. Dark Horse Financial pairs your deal with the right capital, from short-term rehab money to 30-year rental loans, with one point of contact from application to closing.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="/#contact">Quick Prescreen</a>
+        <a class="btn btn-ghost apply-link" href="https://borrower.crebrid.com/application/" target="_blank" rel="noopener">Apply Online</a>
+      </div>
+      <div class="jump" aria-label="Jump to a program">
+        <a href="#fix-flip">Fix and Flip</a>
+        <a href="#refinance">Refinance and Bridge</a>
+        <a href="#new-construction">New Construction</a>
+        <a href="#dscr">DSCR Rental</a>
+        <a href="#calculator">Deal Calculator</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs" aria-labelledby="programs-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Programs at a glance</div>
+        <h2 id="programs-title">Starting rates and leverage</h2>
+        <p>Business-purpose loans on non-owner-occupied residential property up to 10 units. Final rate and points depend on credit, experience, leverage, and the property.</p>
+      </div>
+
+      <div class="programs">
+        <article class="prog" id="fix-flip" data-program="Fix and flip">
+          <h3>Fix and Flip</h3>
+          <p class="sub">Purchase plus rehab funding for investors buying, improving, and reselling.</p>
+          <div class="rate"><small>Rates from</small>7.73%</div>
+          <ul class="specs">
+            <li><span>Loan size</span><b>$75K minimum</b></li>
+            <li><span>Points</span><b>1.5 to 2.0</b></li>
+            <li><span>Leverage</span><b>Up to 90% LTC, 70% of ARV</b></li>
+            <li><span>Term</span><b>6, 12, or 18 months</b></li>
+            <li><span>Timeline</span><b>Close in as little as 24 to 48 hrs</b></li>
+          </ul>
+          <a class="btn btn-dark" href="/?type=Fix%20and%20flip#contact">Quick Prescreen</a>
+          <a class="btn btn-line apply-link" href="https://borrower.crebrid.com/application/" target="_blank" rel="noopener">Apply Online</a>
+        </article>
+
+        <article class="prog" id="refinance" data-program="Refinance or bridge">
+          <h3>Refinance and Bridge</h3>
+          <p class="sub">Rate-and-term or cash-out refinance to pull equity or buy time for your exit.</p>
+          <div class="rate"><small>Rates from</small>7.73%</div>
+          <ul class="specs">
+            <li><span>Loan size</span><b>$75K minimum</b></li>
+            <li><span>Points</span><b>1.5 to 2.0</b></li>
+            <li><span>Leverage</span><b>Up to 80% LTV</b></li>
+            <li><span>Term</span><b>6, 12, or 18 months</b></li>
+            <li><span>Timeline</span><b>About 5 business days</b></li>
+          </ul>
+          <a class="btn btn-dark" href="/?type=Refinance%20or%20bridge#contact">Quick Prescreen</a>
+          <a class="btn btn-line apply-link" href="https://borrower.crebrid.com/application/" target="_blank" rel="noopener">Apply Online</a>
+        </article>
+
+        <article class="prog" id="new-construction" data-program="New construction">
+          <h3>New Construction</h3>
+          <p class="sub">Ground-up builds for investors with construction or large-rehab experience.</p>
+          <div class="rate"><small>Rates from</small>8.99%</div>
+          <ul class="specs">
+            <li><span>Loan size</span><b>$75K minimum</b></li>
+            <li><span>Points</span><b>1.5 to 2.0</b></li>
+            <li><span>Leverage</span><b>Up to 85% LTC, 70% of ARV</b></li>
+            <li><span>Term</span><b>6, 12, or 18 months</b></li>
+            <li><span>Timeline</span><b>About 5 business days</b></li>
+          </ul>
+          <a class="btn btn-dark" href="/?type=New%20construction#contact">Quick Prescreen</a>
+          <a class="btn btn-line apply-link" href="https://borrower.crebrid.com/application/" target="_blank" rel="noopener">Apply Online</a>
+        </article>
+
+        <article class="prog" id="dscr" data-program="DSCR rental">
+          <h3>DSCR Rental</h3>
+          <p class="sub">Long-term rental financing qualified on the property's rent, not your tax returns.</p>
+          <div class="rate"><small>Rates from</small>5.75%</div>
+          <ul class="specs">
+            <li><span>Loan size</span><b>$75K minimum</b></li>
+            <li><span>Points</span><b>1.0 to 2.0</b></li>
+            <li><span>Leverage</span><b>Up to 80% LTV</b></li>
+            <li><span>Term</span><b>30 years</b></li>
+            <li><span>Timeline</span><b>About 15 business days</b></li>
+          </ul>
+          <a class="btn btn-dark" href="/?type=DSCR%20rental#contact">Quick Prescreen</a>
+          <a class="btn btn-line apply-link" href="https://borrower.crebrid.com/application/" target="_blank" rel="noopener">Apply Online</a>
+        </article>
+      </div>
+
+      <div class="callout">
+        <div><b>Bigger rehab? You only pay for what you use.</b> On rehab budgets over $100K, interest is charged only on construction funds as they are drawn, not on the full rehab budget from day one.</div>
+      </div>
+      <p class="note">Rates and terms shown are starting points as of December 2026 and can change without notice. They are not a commitment to lend or a rate lock. Need something outside these boxes, such as commercial property or a smaller loan? <a href="/#contact">Tell us about the deal.</a></p>
+    </div>
+  </section>
+
+  <section id="calculator" class="alt" aria-labelledby="calc-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Deal calculator</div>
+        <h2 id="calc-title">How much can I borrow?</h2>
+        <p>Plug in your fix-and-flip or new construction numbers for a quick estimate of loan amount, cash to close, and the reserves you will need to show.</p>
+      </div>
+      <div class="calc">
+        <form id="calc-form" onsubmit="return false">
+          <div class="full"><label for="c-prog">Program</label>
+            <select id="c-prog"><option value="ff">Fix and Flip</option><option value="nc">New Construction</option></select></div>
+          <div><label for="c-price">Purchase price</label><input id="c-price" inputmode="decimal" value="250,000"></div>
+          <div><label for="c-rehab">Rehab or build budget</label><input id="c-rehab" inputmode="decimal" value="60,000"></div>
+          <div><label for="c-arv">After-repair value (ARV)</label><input id="c-arv" inputmode="decimal" value="450,000"></div>
+          <div><label for="c-credit">Credit score</label><input id="c-credit" inputmode="numeric" value="720"></div>
+          <div class="full"><label for="c-exp">Value-add experience (last 24 months)</label>
+            <select id="c-exp"><option value="yes">Yes, I have completed a flip or value-add project</option><option value="no">No, this is my first project</option><option value="repeat">I am a repeat Dark Horse borrower</option></select></div>
+          <div class="full"><label class="check"><input type="checkbox" id="c-fn"> I am a foreign national borrower (U.S. credit required)</label></div>
+        </form>
+
+        <div class="result" aria-live="polite">
+          <h3>Your estimate</h3>
+          <div class="big" id="r-loan">$0</div>
+          <div class="big-sub" id="r-loan-sub">Estimated maximum loan</div>
+          <div class="rows">
+            <div><span>Total project cost (purchase + rehab)</span><b id="r-cost"></b></div>
+            <div><span>Leverage used</span><b id="r-ltc"></b></div>
+            <div><span>Loan as % of ARV</span><b id="r-larv"></b></div>
+            <div><span>Down payment</span><b id="r-down"></b></div>
+            <div><span>Estimated points</span><b id="r-pts"></b></div>
+            <div><span>Est. monthly interest at starting rate</span><b id="r-pmt"></b></div>
+            <div><span>Reserves to show (9 months)</span><b id="r-res"></b></div>
+          </div>
+          <ul class="flags" id="r-flags"></ul>
+          <div class="ctas">
+            <a class="btn btn-gold" href="/#contact">Quick Prescreen</a>
+            <a class="btn btn-ghost apply-link" href="https://borrower.crebrid.com/application/" target="_blank" rel="noopener">Apply Online</a>
+          </div>
+        </div>
+      </div>
+      <p class="note">Estimate only. Interest is shown on the full loan amount for simplicity; closing costs, title, insurance, and any per-diem interest are not included. Final terms depend on underwriting, valuation, and approval.</p>
+    </div>
+  </section>
+
+  <section id="guidelines" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Know before you apply</div>
+        <h2 id="guide-title">Qualification guidelines</h2>
+        <p>The short version of what underwriting looks for. If your deal does not fit neatly, call anyway. That is what a dark horse lender is for.</p>
+      </div>
+
+      <div class="guide">
+        <div class="gbox">
+          <h3>The basics</h3>
+          <ul>
+            <li>Residential investment property, 1 to 10 units</li>
+            <li>$75,000 minimum loan</li>
+            <li>660 minimum credit score</li>
+            <li>Business-purpose loans only, no owner-occupied homes</li>
+          </ul>
+        </div>
+        <div class="gbox">
+          <h3>Down payment and experience</h3>
+          <ul>
+            <li>Credit 700+ or a repeat borrower: as little as 10% down of total cost</li>
+            <li>Credit under 700: show a value-add project in the last 24 months, or plan on 20% down</li>
+            <li>Total project cost of $125K or less: 20% down (repeat borrowers with a strong track record may get an exception)</li>
+            <li>Loan can never exceed 70% of ARV</li>
+          </ul>
+        </div>
+        <div class="gbox">
+          <h3>First-time rehab borrowers</h3>
+          <ul>
+            <li>Welcome, with a 660 minimum credit score</li>
+            <li>9 months of payment reserves required, no exceptions</li>
+          </ul>
+        </div>
+        <div class="gbox">
+          <h3>Reserves</h3>
+          <ul>
+            <li>9 months of the monthly payment on the subject property</li>
+            <li>Have other active loans with us? 9 months for each open loan, plus the new one</li>
+          </ul>
+        </div>
+        <div class="gbox">
+          <h3>Acceptable funds</h3>
+          <ul>
+            <li>Must be in the guarantor's or borrowing entity's name</li>
+            <li>Checking, savings, HELOCs, CDs, 401(k)s, crypto, and other verifiable accounts</li>
+            <li>Not accepted: cash on hand, gifted funds or gift letters</li>
+          </ul>
+        </div>
+        <div class="gbox">
+          <h3>What to send with your deal</h3>
+          <ul>
+            <li>Photos of the whole property, interior and exterior</li>
+            <li>The listing link, if it is listed online</li>
+            <li>Rehab budget and scope of work</li>
+            <li>Adding square footage, beds, or baths: floor plan sketches; large additions may need architectural drawings</li>
+          </ul>
+        </div>
+        <div class="gbox">
+          <h3>Out-of-state investors</h3>
+          <ul>
+            <li>First value-add project in that state: confirm you walked the property (or did a live video walkthrough with an agent) and provide your team: general contractor, realtor, and property manager</li>
+            <li>Done a value-add project in that state before: not required</li>
+          </ul>
+        </div>
+        <div class="gbox">
+          <h3>Foreign national borrowers</h3>
+          <ul>
+            <li>U.S.-based credit required</li>
+            <li>20% down of purchase plus rehab, regardless of score or experience</li>
+            <li>Up to 80% LTC, loan no more than 70% of ARV</li>
+          </ul>
+        </div>
+        <div class="gbox">
+          <h3>Portfolio loans</h3>
+          <ul>
+            <li>Up to 5 properties on one loan, all in the same county</li>
+            <li>Each property gets a set release price</li>
+          </ul>
+        </div>
+        <div class="gbox">
+          <h3>Property condition</h3>
+          <ul>
+            <li>Full fire burnouts are not eligible; partial fire damage considered case by case</li>
+            <li>Rural property: the city must have at least 500 people per square mile</li>
+            <li>Ground-up or $100K+ rehab: prior large-rehab or ground-up experience required</li>
+            <li>Not available in Cape Coral, Lehigh Acres, or St. James City, Florida</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tables">
+        <div class="gbox">
+          <h3>Valuation by loan amount</h3>
+          <table>
+            <thead><tr><th>Loan amount</th><th>Valuation accepted</th></tr></thead>
+            <tbody>
+              <tr><td>$500,000 or less</td><td>BPO, hybrid, or full appraisal</td></tr>
+              <tr><td>$500,001 to $750,000</td><td>Hybrid or full appraisal</td></tr>
+              <tr><td>Over $750,000</td><td>Full appraisal</td></tr>
+              <tr><td>Ground-up construction</td><td>Hybrid, subject-to completion</td></tr>
+              <tr><td>Condominium</td><td>Full appraisal (Form 1073)</td></tr>
+            </tbody>
+          </table>
+          <p class="note" style="padding:0 22px 18px;margin-top:12px">Comps must be within 6 months and within 2 miles of the property.</p>
+        </div>
+        <div class="gbox">
+          <h3>Cash-out refinance limits</h3>
+          <table>
+            <thead><tr><th>Cash out</th><th>Max LTAIV*</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>$100,000 or less</td><td>75%</td><td></td></tr>
+              <tr><td>$100,001 to $250,000</td><td>65%</td><td>Owned under 12 months: documented acquisition cost or full appraisal. 12+ months: BPO accepted.</td></tr>
+            </tbody>
+          </table>
+          <p class="note" style="padding:0 22px 18px;margin-top:12px">*LTAIV is loan to as-is value: the loan amount divided by what the property is worth today, before improvements.</p>
+        </div>
+        <div class="gbox">
+          <h3>How LTC works</h3>
+          <table>
+            <thead><tr><th>Example</th><th>Amount</th></tr></thead>
+            <tbody>
+              <tr><td>Purchase price</td><td>$250,000</td></tr>
+              <tr><td>Rehab budget</td><td>$60,000</td></tr>
+              <tr><td>Total cost</td><td>$310,000</td></tr>
+              <tr><td>Loan at 90% LTC</td><td>$279,000</td></tr>
+              <tr><td>Your down payment (10%)</td><td>$31,000</td></tr>
+            </tbody>
+          </table>
+          <p class="note" style="padding:0 22px 18px;margin-top:12px">Then check it against ARV: on a $450,000 ARV, 70% is $315,000, so the $279,000 loan fits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="next-title">
+    <div class="wrap" style="text-align:center;max-width:760px">
+      <div class="eyebrow">Two ways to start</div>
+      <h2 id="next-title" style="font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:10px 0 14px">Not sure which program fits?</h2>
+      <p style="color:var(--muted);margin:0 0 28px">Send a quick prescreen and Jarvis will match the deal to the right program, usually within one business day. Ready to go? Apply online and upload your documents directly.</p>
+      <div class="ctas" style="justify-content:center">
+        <a class="btn btn-dark" href="/#contact">Quick Prescreen</a>
+        <a class="btn btn-gold apply-link" href="https://borrower.crebrid.com/application/" target="_blank" rel="noopener">Apply Online</a>
+        <a class="btn btn-line" href="tel:+16029629222">Call 602-962-9222</a>
+      </div>
+      <p class="note">Online applications are processed through our capital partner's secure borrower portal. When asked for your loan officer, select <b>Chad Russell</b>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <a class="brand" href="/" aria-label="Dark Horse Financial home">
+        <img src="/assets/emblem-180.png" alt="" width="46" height="50">
+        <span class="brand-name"><b>DARK HORSE</b><span>FINANCIAL</span></span>
+      </a>
+      <div>Phoenix, Arizona · <a href="tel:+16029629222">602-962-9222</a> · <a href="mailto:jarvis@dhflending.com">jarvis@DHFLending.com</a></div>
+    </div>
+    <div class="legal">
+      Dark Horse Financial arranges and makes business-purpose loans only, secured by non-owner-occupied real estate. We do not make consumer, personal, family, household, or owner-occupied loans. Loans may be funded by Dark Horse Financial LLC, an affiliated entity, or a third-party capital partner, and Dark Horse Financial may be compensated for arranging a loan. Rates, terms, and guidelines are subject to change and are not a commitment to lend; all loans are subject to underwriting, valuation, and approval. Program availability varies by state.<br>
+      © 2026 Dark Horse Financial LLC. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.]/g,''));return isFinite(n)?n:0};
+  const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+  const pct=n=>(Math.round(n*1000)/10)+'%';
+  const P={ff:{name:'Fix and Flip',ltc:.90,rate:.0773},nc:{name:'New Construction',ltc:.85,rate:.0899}};
+
+  function calc(){
+    const prog=P[$('c-prog').value];
+    const price=num($('c-price').value), rehab=num($('c-rehab').value), arv=num($('c-arv').value);
+    const credit=num($('c-credit').value), exp=$('c-exp').value, fn=$('c-fn').checked;
+    const cost=price+rehab, flags=[];
+    let ltc=prog.ltc, stop=false;
+
+    if(credit && credit<660){flags.push(['stop','A 660 minimum credit score is required.']);stop=true}
+    if(fn){ltc=Math.min(ltc,.80);flags.push(['','Foreign national: 20% down of purchase plus rehab.'])}
+    if(exp==='no' && credit<700){ltc=Math.min(ltc,.80);flags.push(['','Credit under 700 with no recent value-add experience: 20% down.'])}
+    if(cost>0 && cost<=125000){ltc=Math.min(ltc,.80);flags.push(['','Total project cost of $125K or less: 20% down'+(exp==='repeat'?' (repeat borrowers may qualify for an exception).':'.')])}
+    if(exp==='no'){flags.push(['','First-time rehab borrower: 9 months of reserves required, no exceptions.'])}
+    if($('c-prog').value==='nc' || rehab>=100000){if(exp==='no')flags.push(['stop','Ground-up or $100K+ rehab projects require prior large-rehab or construction experience.']);}
+    if(rehab>100000){flags.push(['','Rehab over $100K: interest only on funds drawn, so early payments run lower than shown.'])}
+
+    const byCost=cost*ltc, byArv=arv*.70;
+    let loan=arv>0?Math.min(byCost,byArv):byCost;
+    const arvLimited=arv>0 && byArv<byCost;
+    if(arvLimited)flags.push(['','Loan is capped at 70% of ARV, which is lower than the cost-based maximum.']);
+    if(loan>0 && loan<75000){flags.push(['stop','Below the $75,000 program minimum. Ask about Dark Horse direct lending for smaller deals.']);stop=true}
+    if(arv>0 && arv<cost)flags.push(['stop','ARV is below your total cost. Double-check the numbers.']);
+
+    const down=Math.max(cost-loan,0), pmt=loan*prog.rate/12;
+    $('r-loan').textContent=usd(loan);
+    $('r-loan-sub').textContent='Estimated maximum loan, '+prog.name+(arvLimited?' (limited by ARV)':'');
+    $('r-cost').textContent=usd(cost);
+    $('r-ltc').textContent=cost?pct(loan/cost)+' of cost':'n/a';
+    $('r-larv').textContent=arv?pct(loan/arv):'n/a';
+    $('r-down').textContent=usd(down);
+    $('r-pts').textContent=usd(loan*.015)+' to '+usd(loan*.02);
+    $('r-pmt').textContent=usd(pmt)+' at '+(prog.rate*100).toFixed(2)+'%';
+    $('r-res').textContent=usd(pmt*9);
+    $('r-flags').innerHTML='';
+    flags.forEach(([c,t])=>{const li=document.createElement('li');if(c)li.className=c;li.textContent=t;$('r-flags').appendChild(li)});
+    $('r-loan').style.opacity=stop?.45:1;
+  }
+  document.getElementById('calc-form').addEventListener('input',calc);
+  document.getElementById('calc-form').addEventListener('change',calc);
+  calc();
+}
+</script>
+<script src="/assets/apply-gate.js" defer></script>
+</body>
+</html>
