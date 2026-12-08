@@ -97,6 +97,12 @@ section{padding:84px 0}
 .pcard h3{margin-top:0}.from{display:inline-block;margin-top:16px;font-family:Montserrat,sans-serif;font-weight:800;color:var(--gold-deep)}
 .tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:#F1E7CC;color:#5E4813;margin-top:14px}
 .tag.soon{background:#ECEAE5;color:#4A4740}
+.tiers .card{position:relative}.tier{position:absolute;top:22px;right:24px;font-family:Montserrat,sans-serif;font-weight:800;font-size:28px;color:#E8DDBF}
+.tiers .card p b{color:var(--ink)}
+.statebox{margin-top:26px;border:1px solid var(--line);border-radius:10px;padding:24px;background:var(--paper)}
+.statebox h3{font-size:17px;font-weight:800;margin-bottom:12px}
+.states{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.states li{background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:500}
 
 .contact{background:var(--paper)}
 .contact .wrap{display:flex;flex-wrap:wrap;gap:48px}
@@ -135,6 +141,7 @@ footer .legal{border-top:1px solid #2A2D33;margin-top:28px;padding-top:22px;line
         <li><a href="/programs/">Programs</a></li>
         <li><a href="/programs/#calculator">Calculator</a></li>
         <li><a href="#process">Process</a></li>
+        <li><a href="#markets">Where We Lend</a></li>
         <li><a href="#about">About</a></li>
         <li><a class="btn btn-gold" href="#contact">Submit a Deal</a></li>
       </ul>
@@ -187,7 +194,7 @@ footer .legal{border-top:1px solid #2A2D33;margin-top:28px;padding-top:22px;line
       <div class="section-head">
         <div class="eyebrow">Dark Horse private money</div>
         <h2 id="terms-title">Direct loans, clear terms</h2>
-        <p>Loans funded directly by Dark Horse Financial in Arizona are priced on their own merits. These ranges show where most of them land. Program loans follow the terms on the <a href="/programs/">programs page</a>.</p>
+        <p>Loans funded directly by Dark Horse Financial in Arizona and Wisconsin, and case by case elsewhere, are priced on their own merits. These ranges show where most of them land. Program loans follow the terms on the <a href="/programs/">programs page</a>.</p>
       </div>
       <div class="terms-grid">
         <div class="term"><div class="k">Loan amount</div><div class="v">$50K to $500K</div></div>
@@ -232,16 +239,37 @@ footer .legal{border-top:1px solid #2A2D33;margin-top:28px;padding-top:22px;line
     </div>
   </section>
 
-  <section class="markets" aria-labelledby="markets-title">
+  <section id="markets" class="markets" aria-labelledby="markets-title">
     <div class="wrap">
       <div class="section-head">
         <div class="eyebrow">Where we lend</div>
-        <h2 id="markets-title">Markets we serve</h2>
+        <h2 id="markets-title">Three ways we can fund your deal</h2>
+        <p>Where your property sits decides which kind of loan fits. Every loan is business purpose and secured by non-owner-occupied real estate.</p>
       </div>
-      <div class="cards">
-        <div class="card"><h3>Arizona</h3><p>Phoenix metro and statewide: direct private money plus every loan program.</p><span class="tag">Now lending</span></div>
-        <div class="card"><h3>Multiple states</h3><p>Fix and flip, refinance, new construction, and DSCR programs are available in many states. Ask about your market.</p><span class="tag">Program loans</span></div>
-        <div class="card"><h3>Wisconsin</h3><p>Milwaukee area investment property.</p><span class="tag soon">Coming soon</span></div>
+      <div class="cards tiers">
+        <div class="card">
+          <span class="tier">1</span>
+          <h3>Dark Horse direct</h3>
+          <p><b>Arizona and Wisconsin.</b> Funded with Dark Horse capital in markets we know firsthand: Phoenix metro and statewide Arizona, and Milwaukee area, Wisconsin. Interest-only, first lien, no prepayment penalty.</p>
+          <span class="tag">Now lending</span>
+        </div>
+        <div class="card">
+          <span class="tier">2</span>
+          <h3>Loan programs</h3>
+          <p><b>26 states.</b> Fix and flip, refinance and bridge, new construction, and DSCR rental loans through our capital partners, with Jarvis as your point of contact.</p>
+          <a class="tag" href="/programs/" style="text-decoration:none">See programs</a>
+        </div>
+        <div class="card">
+          <span class="tier">3</span>
+          <h3>Everywhere else</h3>
+          <p><b>Case by case.</b> Outside those states, or a deal that does not fit a program? We will review it for Dark Horse private money when it is secured by non-owner-occupied real estate in first position.</p>
+          <a class="tag soon" href="#contact" style="text-decoration:none">Ask about your deal</a>
+        </div>
+      </div>
+      <div class="statebox">
+        <h3>Loan program states</h3>
+        <ul class="states"><li>Alabama</li><li>Arizona</li><li>Colorado</li><li>Connecticut</li><li>Delaware</li><li>Florida</li><li>Georgia</li><li>Indiana</li><li>Iowa</li><li>Kansas</li><li>Kentucky</li><li>Maryland</li><li>Massachusetts</li><li>Missouri</li><li>Montana</li><li>Nebraska</li><li>New Hampshire</li><li>North Carolina</li><li>Ohio</li><li>Oklahoma</li><li>Pennsylvania</li><li>South Carolina</li><li>Tennessee</li><li>Texas</li><li>Utah</li><li>Virginia</li></ul>
+        <p class="fine">Program states as of December 2026 and subject to change. Wisconsin deals are funded through Dark Horse direct. Some local markets may be excluded.</p>
       </div>
     </div>
   </section>
