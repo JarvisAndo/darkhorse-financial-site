@@ -233,7 +233,7 @@ footer .legal{border-top:1px solid #2A2D33;margin-top:28px;padding-top:22px;line
       <div class="callout">
         <div><b>Bigger rehab? You only pay for what you use.</b> On rehab budgets over $100K, interest is charged only on construction funds as they are drawn, not on the full rehab budget from day one.</div>
       </div>
-      <p class="note">Rates and terms shown are starting points as of December 2026 and can change without notice. They are not a commitment to lend or a rate lock. Need something outside these boxes, such as commercial property, a smaller loan, or a state not on the program list? Dark Horse direct lends in Arizona and Wisconsin and reviews other states case by case. Business or franchise loan? <a href="/business/">See Business</a>. <a href="/#contact">Tell us about the deal.</a></p>
+      <p class="note">Rates and terms shown are starting points as of December 2026 and can change without notice. They are not a commitment to lend or a rate lock. Need something outside these boxes, such as commercial property, a smaller loan, or a state not listed? We review deals case by case. <a href="/#contact">Tell us about the deal.</a></p>
     </div>
   </section>
 
@@ -297,6 +297,7 @@ footer .legal{border-top:1px solid #2A2D33;margin-top:28px;padding-top:22px;line
             <li>$75,000 minimum loan</li>
             <li>660 minimum credit score</li>
             <li>Business-purpose loans only, no owner-occupied homes</li>
+            <li>Every term and fee in writing in your term sheet before you commit</li>
           </ul>
         </div>
         <div class="gbox">
@@ -474,7 +475,7 @@ footer .legal{border-top:1px solid #2A2D33;margin-top:28px;padding-top:22px;line
     let loan=arv>0?Math.min(byCost,byArv):byCost;
     const arvLimited=arv>0 && byArv<byCost;
     if(arvLimited)flags.push(['','Loan is capped at 70% of ARV, which is lower than the cost-based maximum.']);
-    if(loan>0 && loan<75000){flags.push(['stop','Below the $75,000 program minimum. Ask about Dark Horse direct lending for smaller deals.']);stop=true}
+    if(loan>0 && loan<75000){flags.push(['stop','Below the $75,000 program minimum. Smaller deals are reviewed case by case, so reach out.']);stop=true}
     if(arv>0 && arv<cost)flags.push(['stop','ARV is below your total cost. Double-check the numbers.']);
 
     const down=Math.max(cost-loan,0), pmt=loan*prog.rate/12;
