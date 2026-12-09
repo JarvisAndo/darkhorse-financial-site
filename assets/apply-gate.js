@@ -35,7 +35,7 @@
     '<div id="ag-2" hidden><h2>One important step</h2><p>On the application, when it asks for your loan officer, choose:</p>'+
     '<div class="ag-rep"><small>Loan officer dropdown</small><b>'+REP+'</b><span>This links your file to Dark Horse Financial so Jarvis can support you through closing.</span></div>'+
     '<a class="btn btn-gold" id="ag-go" href="'+APPLY_URL+'" target="_blank" rel="noopener">I will select '+REP+'. Open the application</a>'+
-    '<p class="fine">Questions? Call or text 602-962-9222 or email jarvis@DHFLending.com.</p></div></div>';
+    '<p class="fine">Questions? Call or text 602-962-9222.</p></div></div>';
   document.body.appendChild(wrap);
 
   var $=function(id){return document.getElementById(id)};
