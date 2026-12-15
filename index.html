@@ -123,6 +123,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid #E7D29E;border-color:v
 textarea{min-height:110px;resize:vertical}
 button.btn{border:0;cursor:pointer}
 .form-note{font-size:13px;color:var(--muted);margin:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-done h3{font-family:Montserrat,sans-serif;font-weight:800;font-size:22px;margin:0 0 8px}.form-done p{margin:0;color:var(--muted)}
 
 footer{background:var(--ink);color:#AFA99D;padding:48px 0 36px;font-size:14px}
 footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-start}
@@ -161,7 +163,7 @@ footer .legal{border-top:1px solid #2A2D33;margin-top:28px;padding-top:22px;line
         <h1 id="hero-title">Funding for the deal <em>others overlooked.</em></h1>
         <p class="lead">Dark Horse Financial bridges the gap between capital and your next investment. Fast, straightforward, business-purpose loans for real estate investors and business owners, from a lender who looks at the deal, not just the checklist.</p>
         <div class="ctas">
-          <a class="btn btn-gold" href="#contact">Quick Prescreen</a>
+          <a class="btn btn-gold" href="#contact">Talk to Jarvis</a>
           <a class="btn btn-ghost apply-link" href="https://borrower.crebrid.com/application/" target="_blank" rel="noopener">Apply Online</a>
         </div>
         <div class="proof">
@@ -257,25 +259,27 @@ footer .legal{border-top:1px solid #2A2D33;margin-top:28px;padding-top:22px;line
     <div class="wrap">
       <div class="contact-copy">
         <div class="eyebrow">Get started</div>
-        <h2 id="contact-title">Tell us about your deal</h2>
-        <p>Share the basics and we will follow up, usually within one business day. Ready to apply now? <a href="https://borrower.crebrid.com/application/" class="apply-link" target="_blank" rel="noopener">Start the online application</a>.</p>
+        <h2 id="contact-title">Talk to Jarvis</h2>
+        <p>Tell me about your deal or ask a question. I will follow up personally, usually within one business day. Ready to apply now? <a href="https://borrower.crebrid.com/application/" class="apply-link" target="_blank" rel="noopener">Start the online application</a>.</p>
         <ul class="contact-lines">
           <li>Phone: <a href="tel:+16029629222">602-962-9222</a></li>
                     <li>Mailing address: 3218 E Bell Rd #1362, Phoenix, AZ 85032</li>
           <li><a href="/card/">Save my digital business card</a></li>
         </ul>
       </div>
-      <form id="deal-form">
+      <form id="deal-form" data-lead="contact">
         <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
-        <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
         <div class="full"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
         <div><label for="f-type">Loan type</label>
-          <select id="f-type" name="loan_type"><option>Fix and flip</option><option>Refinance or bridge</option><option>New construction</option><option>DSCR rental</option><option>Commercial</option><option>Other or not sure</option><option>Business or franchise loan</option><option>Business acquisition</option><option>Not sure yet</option></select></div>
+          <select id="f-type" name="type"><option>Fix and flip</option><option>Refinance or bridge</option><option>New construction</option><option>DSCR rental</option><option>Commercial</option><option>Business or franchise loan</option><option>Business acquisition</option><option>Auction or foreclosure purchase</option><option>Not sure yet</option></select></div>
+        <div><label for="f-state">Property state</label><input id="f-state" name="state" autocomplete="address-level1" placeholder="Arizona"></div>
         <div><label for="f-amt">Loan amount needed</label><input id="f-amt" name="amount" inputmode="numeric" placeholder="$"></div>
-        <div class="full"><label for="f-addr">Property address</label><input id="f-addr" name="property"></div>
-        <div class="full"><label for="f-msg">Deal details</label><textarea id="f-msg" name="details" placeholder="Purchase price, rehab budget, timeline, exit plan"></textarea></div>
-        <div class="full"><button class="btn btn-gold" type="submit">Submit Deal</button></div>
-        <p class="form-note full">Submitting opens your email app with these details addressed to Jarvis. Business-purpose loans only. Please do not send Social Security numbers or bank account details through this form.</p>
+        <div><label for="f-addr">Property address or city</label><input id="f-addr" name="property"></div>
+        <div class="full"><label for="f-msg">Deal details</label><textarea id="f-msg" name="details" placeholder="Purchase price, rehab budget, timeline, exit plan, or just your question"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="full"><button class="btn btn-gold" type="submit">Send to Jarvis</button></div>
+        <p class="form-note full">Goes straight to Jarvis. Business-purpose loans only. Please do not send Social Security numbers or bank account details through this form.</p>
       </form>
     </div>
   </section>
@@ -301,16 +305,10 @@ footer .legal{border-top:1px solid #2A2D33;margin-top:28px;padding-top:22px;line
 {
   const f=document.getElementById('deal-form');
   const qt=new URLSearchParams(location.search).get('type');
-  if(qt){[...f.elements.loan_type.options].forEach(o=>{if(o.text.toLowerCase()===qt.toLowerCase())o.selected=true})}
-  f.addEventListener('submit',e=>{
-    e.preventDefault();
-    const v=n=>(f.elements[n].value||'').trim();
-    const body=['Name: '+v('name'),'Phone: '+v('phone'),'Email: '+v('email'),'Loan type: '+v('loan_type'),'Amount needed: '+v('amount'),'Property: '+v('property'),'','Deal details:',v('details')].join('\n');
-    const subj='Deal submission: '+(v('property')||v('name'));
-    window.location.href='mailto:'+['jarvis','dhflending.com'].join('@')+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
-  });
+  if(qt&&f.elements.type){[...f.elements.type.options].forEach(o=>{if(o.text.toLowerCase()===qt.toLowerCase())o.selected=true})}
 }
 </script>
+<script src="/assets/lead-submit.js" defer></script>
 <script src="/assets/apply-gate.js" defer></script>
 </body>
 </html>

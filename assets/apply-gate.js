@@ -3,8 +3,7 @@
    2) Tells the borrower to pick Chad Russell as loan officer.
    3) Opens the partner application. The borrower is never blocked if the alert fails. */
 (function(){
-  // Paste the deployed Google Apps Script web app URL here (ends in /exec).
-  var NOTIFY_URL = '';
+  // Alert endpoint comes from /assets/lead-submit.js (window.DHF_LEADS_URL).
   var APPLY_URL = 'https://borrower.crebrid.com/application/';
   var REP = 'Chad Russell';
 
@@ -54,7 +53,9 @@
     e.preventDefault();
     var d={first:$('ag-first').value.trim(),last:$('ag-last').value.trim(),email:$('ag-email').value.trim(),phone:$('ag-phone').value.trim(),
       property:$('ag-prop').value.trim(),program:$('ag-prog').value,page:location.pathname,time:new Date().toISOString()};
-    if(NOTIFY_URL){
+    d.kind='apply';d.name=(d.first+' '+d.last).trim();d.type=d.program;
+    var NOTIFY_URL=window.DHF_LEADS_URL;
+    if(NOTIFY_URL&&NOTIFY_URL.indexOf('__')!==0){
       try{fetch(NOTIFY_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),keepalive:true}).catch(function(){})}catch(err){}
     }
     $('ag-1').hidden=true;$('ag-2').hidden=false;$('ag-go').focus();
