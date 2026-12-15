@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Saving deal | Dark Horse Financial</title>
+<style>
+body{margin:0;font-family:Inter,Arial,sans-serif;background:#F6F3EC;color:#0E1014}
+.w{max-width:560px;margin:0 auto;padding:32px 18px}
+h1{font-size:22px;margin:0 0 14px}
+.b{display:inline-block;padding:8px 16px;border-radius:20px;font-weight:800;color:#fff}
+.GREEN{background:#2FBF5B}.YELLOW{background:#F7B500;color:#0E1014}.RED{background:#D93025}
+pre{white-space:pre-wrap;font:15px/1.5 Inter,Arial,sans-serif;background:#fff;border:1px solid #E3DCCB;border-radius:10px;padding:14px}
+.m{color:#555}
+</style>
+</head>
+<body>
+<div class="w">
+<h1 id="h">Saving to your Deal Pipeline...</h1>
+<div id="out" class="m">One moment.</div>
+</div>
+<script>
+(function () {
+  var EXEC = 'https://script.google.com/macros/s/AKfycbxpI3CtRCXBYzALF9FeLYabkXcQ0IJu0IjZGP6Q5_F0T1M_P6rKwGPRxKdNlp_yZX6s/exec';
+  var q = new URLSearchParams(location.search);
+  var out = document.getElementById('out'), h = document.getElementById('h');
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  if (!q.get('k') || q.get('add') !== '1') { h.textContent = 'Nothing to save'; out.textContent = 'Open this page from the DHF deal analyzer.'; return; }
+  q.set('fmt', 'json');
+  // Strip the key from the address bar so it is not left in history.
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  fetch(EXEC + '?' + q.toString(), { credentials: 'omit' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (!d.ok) { h.textContent = 'Not saved'; out.textContent = d.error === 'bad key' ? 'The save key does not match. Use the analyzer link.' : 'Something went wrong. Try again.'; return; }
+      var loan = '$' + String(Math.round(d.loan || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      h.textContent = 'Saved to your Deal Pipeline';
+      out.className = '';
+      out.innerHTML = '<p>' + esc(d.name) + '</p><p><span class="b ' + esc(d.word) + '">' + esc(d.word) + '</span></p>' +
+        '<p><b>' + esc(d.best) + '</b> Estimated loan ' + loan + '.</p><pre>' + esc(d.reasons) + '</pre>' +
+        '<p class="m">Add the borrower and notes in the sheet. Tick the verified boxes as documents come in; the status updates on its own.</p>';
+    })
+    .catch(function () { h.textContent = 'Not saved'; out.textContent = 'Could not reach the pipeline. Check your connection and try again.'; });
+})();
+</script>
+</body>
+</html>
