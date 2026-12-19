@@ -98,7 +98,12 @@ section{padding:84px 0}
 
 .markets .cards .card{border-top:3px solid var(--gold)}
 .pcard{text-decoration:none;color:var(--ink);border-top:4px solid var(--gold);transition:box-shadow .15s}.pcard:hover{color:var(--ink);box-shadow:0 8px 24px rgba(14,16,20,.1)}
-.pcard h3{margin-top:0}.from{display:inline-block;margin-top:16px;font-family:Montserrat,sans-serif;font-weight:800;color:var(--gold-deep)}
+.pcard{display:flex;flex-direction:column}
+.pcard h3{margin-top:0;white-space:nowrap;font-size:clamp(17px,1.7vw,20px)}.from{display:block;margin-top:auto;padding-top:16px;font-family:Montserrat,sans-serif;font-weight:800;color:var(--gold-deep)}
+.closer{margin-top:36px;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:36px 40px}
+.closer h3{font-size:clamp(24px,2.8vw,32px);font-weight:800;margin:0 0 10px}.closer p{margin:0 0 22px;color:var(--ink);max-width:680px}
+.closer .ctas{display:flex;gap:14px;flex-wrap:wrap}.btn-line{border:2px solid var(--ink);color:var(--ink);background:#fff}.btn-line:hover{background:var(--ink);color:#fff}
+.closer .calc-link{display:block;margin-top:18px;font-size:15px}
 .tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:#F1E7CC;color:#5E4813;margin-top:14px}
 .tag.soon{background:#ECEAE5;color:#4A4740}
 .tiers .card{position:relative}.tier{position:absolute;top:22px;right:24px;font-family:Montserrat,sans-serif;font-weight:800;font-size:28px;color:#E8DDBF}
@@ -185,17 +190,26 @@ footer .legal{border-top:1px solid #2A2D33;margin-top:28px;padding-top:22px;line
   <section id="loans" aria-labelledby="loans-title">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow">What we fund</div>
-        <h2 id="loans-title">Loans for every stage of the deal</h2>
-        <p>Buy it, fix it, build it, refinance it, or hold it. Business-purpose loans on investment property, matched to the right capital.</p>
+        <div class="eyebrow">Financing programs</div>
+        <h2 id="loans-title">Financing for Every Stage of Your Investment</h2>
+        <p>Whether you're acquiring, renovating, building, refinancing, or holding an investment property, our lending partner offers business-purpose financing designed to support your investment strategy.</p>
       </div>
       <div class="cards">
-        <a class="card pcard" href="/programs/#fix-flip"><h3>Fix and Flip</h3><p>Purchase plus rehab, up to 90% of cost and 70% of ARV. Terms of 6 to 18 months.</p><span class="from">From 7.73%</span></a>
-        <a class="card pcard" href="/programs/#refinance"><h3>Refinance and Bridge</h3><p>Rate-and-term or cash-out, up to 80% LTV, closing in about 5 business days.</p><span class="from">From 7.73%</span></a>
-        <a class="card pcard" href="/programs/#new-construction"><h3>New Construction</h3><p>Ground-up builds up to 85% of cost for experienced builders and investors.</p><span class="from">From 8.99%</span></a>
-        <a class="card pcard" href="/programs/#dscr"><h3>DSCR Rental</h3><p>30-year rental loans qualified on the property's rent, up to 80% LTV.</p><span class="from">From 5.75%</span></a>
+        <a class="card pcard" href="/programs/#fix-flip"><h3>Fix &amp; Flip</h3><p>Purchase and renovation financing up to 90% of cost and 70% of ARV. Terms from 6 to 18 months.</p><span class="from">Rates from 7.73%</span></a>
+        <a class="card pcard" href="/programs/#refinance"><h3>Refinance &amp; Bridge</h3><p>Rate-and-term or cash-out refinancing up to 80% LTV, with potential closings in as few as 5 business days.</p><span class="from">Rates from 7.73%</span></a>
+        <a class="card pcard" href="/programs/#new-construction"><h3>New Construction</h3><p>Ground-up construction financing up to 85% of cost for experienced builders and investors.</p><span class="from">Rates from 8.99%</span></a>
+        <a class="card pcard" href="/programs/#dscr"><h3>DSCR Rental</h3><p>30-year rental property financing based on the property's rental income, up to 80% LTV.</p><span class="from">Rates from 5.75%</span></a>
       </div>
-      <p class="fine">Commercial property, a smaller loan, or a deal outside these programs? We review those case by case. <a href="/programs/">See all programs, guidelines, and the deal calculator.</a></p>
+      <div class="closer">
+        <h3>Some opportunities deserve a closer look.</h3>
+        <p>Commercial property, a smaller loan request, or an unusual deal? Tell Jarvis about it. If it fits, he will introduce it to the lending partner, who decides what it can fund.</p>
+        <div class="ctas">
+          <a class="btn btn-line" href="/programs/">Explore All Programs</a>
+          <a class="btn btn-gold apply-link" href="https://borrower.crebrid.com/application/" target="_blank" rel="noopener">Submit Your Deal</a>
+        </div>
+        <a class="calc-link" href="/programs/#calculator">Estimate a loan with the deal calculator</a>
+      </div>
+      <p class="fine">Business-purpose loans only, on non-owner-occupied property. No primary residences or personal loans. Starting rates as of December 2026. Rates and terms are the lender's, can change without notice, and are not a commitment to lend or a rate lock. All loans are subject to the lender's underwriting and approval.</p>
     </div>
   </section>
 
