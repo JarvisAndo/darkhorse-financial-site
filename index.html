@@ -48,7 +48,11 @@ header{position:sticky;top:0;z-index:10;background:var(--ink);border-bottom:1px 
 .hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:48px}
 .hero-copy{flex:1 1 480px}
 .hero h1{font-size:clamp(36px,5vw,58px);font-weight:800;margin:14px 0 20px}
-.hero h1 em{font-style:normal;color:var(--gold)}
+.hero h1{color:#fff;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--gold);font-weight:800}
+.hero .hero-btn{border:2px solid var(--gold)}
+.hero .btn-gold.hero-btn{background:var(--gold);color:#000}.hero .btn-gold.hero-btn:hover{background:#D9B566;border-color:#D9B566;color:#000}
+.hero .hero-btn-outline{background:#000;color:var(--gold)}.hero .hero-btn-outline:hover{background:#1A1D23;color:#D9B566;border-color:#D9B566}
 .hero p.lead{font-size:19px;color:#CFCAC0;max-width:560px;margin:0 0 32px}
 .hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
 .hero-art{flex:0 1 380px;margin:0 auto}
@@ -160,11 +164,11 @@ footer .legal{border-top:1px solid #2A2D33;margin-top:28px;padding-top:22px;line
     <div class="wrap">
       <div class="hero-copy">
         <div class="eyebrow" style="color:var(--gold)">Private Money and Investor Loans</div>
-        <h1 id="hero-title">Funding for the deal <em>others overlooked.</em></h1>
+        <h1 id="hero-title">Capital for Opportunities <em>Others May Overlook.</em></h1>
         <p class="lead">Dark Horse Financial connects real estate investors and business owners with a lending partner who looks beyond traditional lending criteria. We help bridge the gap between your vision and the capital to move it forward.</p>
         <div class="ctas">
-          <a class="btn btn-gold" href="#contact">Talk to Jarvis</a>
-          <a class="btn btn-ghost apply-link" href="https://borrower.crebrid.com/application/" target="_blank" rel="noopener">Apply Online</a>
+          <a class="btn btn-gold hero-btn apply-link" href="https://borrower.crebrid.com/application/" target="_blank" rel="noopener">Submit Your Deal</a>
+          <a class="btn hero-btn hero-btn-outline" href="#contact">Talk to Jarvis</a>
         </div>
         <div class="proof">
           <div><b>Rates from 5.75%</b>DSCR rental loans</div>
