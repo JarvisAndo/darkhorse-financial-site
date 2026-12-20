@@ -30,7 +30,7 @@
     '<div class="full"><label for="ag-prop">Property address or city and state</label><input id="ag-prop"></div>'+
     '<div class="full"><label for="ag-prog">Program</label><select id="ag-prog"><option>Fix and flip</option><option>Refinance or bridge</option><option>New construction</option><option>DSCR rental</option><option>Not sure yet</option></select></div>'+
     '<div class="full"><button class="btn btn-gold" type="submit">Continue</button></div></form>'+
-    '<p class="fine">Business-purpose loans only. Do not enter Social Security or bank account numbers here.</p></div>'+
+    '<p class="fine">Do not enter Social Security or bank account numbers here.</p></div>'+
     '<div id="ag-2" hidden><h2>One important step</h2><p>On the application, when it asks for your loan officer, choose:</p>'+
     '<div class="ag-rep"><small>Loan officer dropdown</small><b>'+REP+'</b><span>This links your file to Dark Horse Financial so Jarvis can support you through closing.</span></div>'+
     '<a class="btn btn-gold" id="ag-go" href="'+APPLY_URL+'" target="_blank" rel="noopener">I will select '+REP+'. Open the application</a>'+
